@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora Tributária | Dr. Contábil Michel</title>
+  <meta name="description" content="Simulação comparativa entre Pessoa Física e Pessoa Jurídica para profissionais de saúde" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="header">
+        <div class="brand">Dr. Contábil Michel</div>
+        <p class="badge">Simulação Tributária</p>
+        <h1 id="greeting">Análise tributária personalizada para profissionais de saúde</h1>
+        <p class="sub">
+          Informe seus dados de faturamento para receber uma <strong>análise comparativa detalhada</strong> 
+          entre as modalidades tributárias disponíveis, com destaque para oportunidades de 
+          <strong>otimização fiscal legal</strong>.
+        </p>
+      </header>
+
+      <form id="calcForm" class="form" autocomplete="off">
+        <label class="field">
+          <span>Forma de atuação profissional *</span>
+          <select id="tipoAtuacao" required>
+            <option value="">Selecione como você atua</option>
+            <option value="pf">Pessoa Física (recibos/carnê-leão)</option>
+            <option value="pj">Pessoa Jurídica (CNPJ próprio)</option>
+            <option value="ambos">Ambos (quero comparar as modalidades)</option>
+          </select>
+          <small class="hint">Isso nos ajudará a focar na simulação mais relevante para seu caso</small>
+        </label>
+
+        <div id="pfBlock" class="conditional-block hidden">
+          <h3 class="block-title">Dados - Pessoa Física</h3>
+          <label class="field">
+            <span>Faturamento mensal médio - PF (R$)</span>
+            <input id="pfFaturamento" type="text" inputmode="decimal" placeholder="Ex.: 25.000" />
+            <small class="hint">Valor bruto recebido por recibos/RPA mensalmente</small>
+          </label>
+        </div>
+
+        <div id="pjBlock" class="conditional-block hidden">
+          <h3 class="block-title">Dados - Pessoa Jurídica</h3>
+          <label class="field">
+            <span>Faturamento mensal médio - PJ (R$) *</span>
+            <input id="pjFaturamento" type="text" inputmode="decimal" placeholder="Ex.: 45.000" />
+            <small class="hint">Receita bruta mensal da empresa</small>
+          </label>
+        </div>
+
+        <details class="details">
+          <summary>Parâmetros adicionais (opcional)</summary>
+          <div class="grid two">
+            <label class="field">
+              <span>Percentual estimado de despesas dedutíveis</span>
+              <input id="expenseRate" type="number" min="0" max="85" step="1" value="40" />
+              <small class="hint">Ex.: aluguel, folha de pagamento, insumos, equipamentos</small>
+            </label>
+
+            <label class="field">
+              <span>ISS municipal aproximado (%)</span>
+              <input id="issRate" type="number" min="2" max="5" step="0.5" value="3" />
+              <small class="hint">Varia conforme município (geralmente 2% a 5%)</small>
+            </label>
+
+            <label class="field">
+              <span>Estrutura para equiparação hospitalar</span>
+              <select id="ehEligibility">
+                <option value="maybe" selected>Não sei / preciso avaliar</option>
+                <option value="yes">Sim, possuo os requisitos</option>
+                <option value="no">Não possuo estrutura adequada</option>
+              </select>
+              <small class="hint">Pode resultar em significativa redução tributária</small>
+            </label>
+          </div>
+        </details>
+
+        <button class="btn primary" type="submit">
+          Gerar análise tributária comparativa
+        </button>
+      </form>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <h2>Análise tributária comparativa</h2>
+
+        <div class="kpis">
+          <div class="kpi" id="kpiPf">
+            <span class="kpiLabel">Pessoa Física (mensal)</span>
+            <strong id="kpiPfValue">—</strong>
+          </div>
+          <div class="kpi highlight" id="kpiRecommendation">
+            <span class="kpiLabel">Recomendação otimizada</span>
+            <strong id="kpiRecValue">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpiLabel">Economia estimada (mensal)</span>
+            <strong id="kpiSaving">—</strong>
+          </div>
+        </div>
+
+        <div class="tableWrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Modalidade tributária</th>
+                <th>Carga efetiva</th>
+                <th>Tributo mensal estimado</th>
+                <th>Líquido aproximado</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <!-- preenchido dinamicamente -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="analysis" id="analysisContent">
+          <!-- análise detalhada inserida via JS -->
+        </div>
+
+        <div class="note">
+          <p><strong>Importante:</strong> Esta é uma simulação educativa baseada em parâmetros médios. 
+          A definição da estrutura tributária ideal depende de análise detalhada do CNAE, modelo de atuação, 
+          estrutura societária, folha de pagamento, regime de distribuição de lucros e requisitos 
+          específicos para equiparação hospitalar.</p>
+          <p id="ehNote"></p>
+          <p id="locationNote"></p>
+        </div>
+
+        <div class="cta">
+          <h3>Próximo passo: consultoria especializada</h3>
+          <p>
+            Para implementar a estratégia mais adequada ao seu perfil e garantir conformidade fiscal, 
+            agende uma análise detalhada com foco na sua situação específica.
+          </p>
+          <a id="whatsCta" class="btn whatsapp" target="_blank" rel="noopener">
+            Falar com Dr. Contábil Michel via WhatsApp
+          </a>
+          <p class="fineprint">
+            Atendimento especializado: <strong>(67) 99287-9052</strong>
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Dr. Contábil Michel - Contabilidade Especializada em Profissionais de Saúde</p>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulador Tributário para Profissionais de Saúde | Dr. Contábil Michel</title>
+  <meta name="description" content="Simulação tributária especializada para médicos, clínicas e laboratórios. Compare PF x PJ e descubra a melhor estratégia fiscal com foco em equiparação hospitalar." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="header">
+        <div class="brand">Dr. Contábil Michel</div>
+        <p class="badge">Simulador Tributário Especializado</p>
+        <h1>Descubra a tributação ideal para seu perfil profissional na área da saúde</h1>
+        <p class="sub">
+          Análise comparativa entre <strong>Pessoa Física e Pessoa Jurídica</strong> 
+          com foco em <strong>redução legal de tributos</strong> e estratégias específicas 
+          para <strong>equiparação hospitalar</strong>.
+        </p>
+      </header>
+
+      <form id="leadForm" class="form" autocomplete="on">
+        <div class="grid">
+          <label class="field">
+            <span>Nome completo *</span>
+            <input id="fullName" name="fullName" type="text" placeholder="Dr.(a) João Silva" required />
+          </label>
+
+          <label class="field">
+            <span>WhatsApp *</span>
+            <input id="whats" name="whats" type="tel" inputmode="tel" placeholder="(67) 99999-9999" required />
+            <small class="hint">Para orientação personalizada sobre os resultados da simulação</small>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span>Cidade *</span>
+            <input id="cidade" name="cidade" type="text" placeholder="Ponta Porã" required />
+            <small class="hint">Necessário para calcular ISS municipal</small>
+          </label>
+
+          <label class="field">
+            <span>Estado (UF) *</span>
+            <select id="uf" name="uf" required>
+              <option value="">Selecione</option>
+              <option value="AC">Acre</option>
+              <option value="AL">Alagoas</option>
+              <option value="AP">Amapá</option>
+              <option value="AM">Amazonas</option>
+              <option value="BA">Bahia</option>
+              <option value="CE">Ceará</option>
+              <option value="DF">Distrito Federal</option>
+              <option value="ES">Espírito Santo</option>
+              <option value="GO">Goiás</option>
+              <option value="MA">Maranhão</option>
+              <option value="MT">Mato Grosso</option>
+              <option value="MS">Mato Grosso do Sul</option>
+              <option value="MG">Minas Gerais</option>
+              <option value="PA">Pará</option>
+              <option value="PB">Paraíba</option>
+              <option value="PR">Paraná</option>
+              <option value="PE">Pernambuco</option>
+              <option value="PI">Piauí</option>
+              <option value="RJ">Rio de Janeiro</option>
+              <option value="RN">Rio Grande do Norte</option>
+              <option value="RS">Rio Grande do Sul</option>
+              <option value="RO">Rondônia</option>
+              <option value="RR">Roraima</option>
+              <option value="SC">Santa Catarina</option>
+              <option value="SP">São Paulo</option>
+              <option value="SE">Sergipe</option>
+              <option value="TO">Tocantins</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Área de atuação *</span>
+          <select id="area" name="area" required>
+            <option value="">Selecione sua área</option>
+            <option value="medico">Médico(a) - Atendimento clínico</option>
+            <option value="clinica">Clínica médica ou odontológica</option>
+            <option value="laboratorio">Laboratório de análises clínicas</option>
+            <option value="radiologia">Clínica de radiologia e diagnóstico por imagem</option>
+            <option value="fisioterapia">Fisioterapia e reabilitação</option>
+            <option value="nutricao">Nutrição clínica</option>
+            <option value="psicologia">Psicologia clínica</option>
+            <option value="outro">Outra especialidade da saúde</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="consent" required />
+          <span>
+            Concordo em ser contatado(a) via WhatsApp para orientação especializada sobre tributação na área da saúde. 
+            Dados tratados conforme política de privacidade.
+          </span>
+        </label>
+
+        <button class="btn primary" type="submit">
+          Acessar simulador tributário
+        </button>
+
+        <div class="privacy-note">
+          <p class="fineprint">
+            <strong>Privacidade garantida:</strong> Seus dados pessoais não serão exibidos publicamente nem 
+            compartilhados com terceiros. Utilizamos as informações exclusivamente para personalizar 
+            a simulação e fornecer orientação especializada.
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Dr. Contábil Michel - Contabilidade Especializada em Profissionais de Saúde</p>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
